@@ -1,2 +1,2 @@
 # svin-bum-ben-awards
-ежегодная премия Свин бум бет 2026
+Annual Svin Boom Bet Awards 2026
