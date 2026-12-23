@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang=«ru»>
+
+<head>
+
+<meta charset=«UTF-8»>
+
+<meta name=«viewport» content=«width=device-width, initial-scale=1»>
+
+<title>Svin Boom Bet Awards 2026</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#111;color:white;font-family:Arial,sans-serif;padding:22px}
+
+header{text-align:center;padding:35px 10px}
+
+h1{font-size:32px;color:#f5c542;margin-bottom:8px}
+
+.subtitle{color:#aaa}
+
+.card{background:#202020;border:1px solid #444;border-radius:15px;padding:20px;margin:18px 0}
+
+h2{color:#f5c542;font-size:19px}
+
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#333;color:white;border:1px solid #555;border-radius:8px;font-size:16px}
+
+button{width:100%;padding:15px;background:#f5c542;color:#111;border:0;border-radius:9px;font-weight:bold;font-size:16px;margin-top:12px}
+
+small{color:#aaa}
+
+#status{color:#f5c542;text-align:center}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🐷 SVIN BOOM BET</h1>
+
+<h2>AWARDS 2026</h2>
+
+<p class=«subtitle»>Ежегодная семейная премия</p>
+
+</header>
+
+<div class=«card»>
+
+<h2>Участник голосования</h2>
+
+<select id=«voter»>
+
+<option value=«»>Выбери своё имя</option>
+
+<option>Мама</option>
+
+<option>Папа</option>
+
+<option>Брат</option>
+
+</select>
+
+</div>
+
+<div id=«categories»></div>
+
+<div class=«card»>
+
+<h2>Подтверждение</h2>
+
+<p>В каждой номинации укажи до пяти кандидатов по порядку: от первого места до пятого. Пиши имена через запятую.</p>
+
+<button onclick=«saveVote()»>ОТПРАВИТЬ ГОЛОСА 🏆</button>
+
+<p id=«status»></p>
+
+</div>
+
+<script>
+
+const names = [
+
+«Лучшее событие года»,
+
+«Лучший фильм»,
+
+«Лучший актёр»,
+
+«Лучший актёр второго плана»,
+
+«Мем года»,
+
+«Завоз года»,
+
+«Лучшая актриса»,
+
+«Восьмая номинация»
+
+];
+
+const container = document.getElementById(«categories»);
+
+names.forEach((name,i)=>{
+
+container.innerHTML += `
+
+<div class=«card»>
+
+<h2>${i+1}. ${name}</h2>
+
+<textarea id=«cat${i}» rows=«3»
+
+placeholder=«1 место, 2 место, 3 место, 4 место, 5 место»></textarea>
+
+<small>Пиши имена кандидатов через запятую.</small>
+
+</div>`;
+
+});
+
+function saveVote(){
+
+const voter=document.getElementById(«voter»).value;
+
+if(!voter){alert(«Выбери участника!»);return;}
+
+const votes={};
+
+for(let i=0;i<names.length;i++){
+
+const list=document.getElementById(«cat»+i).value
+
+.split(«,»).map(x=>x.trim()).filter(Boolean);
+
+if(list.length>5){alert(«Не больше пяти кандидатов в одной номинации!»);return;}
+
+if(new Set(list).size!==list.length){alert(«Не повторяй кандидатов в одной номинации!»);return;}
+
+votes[names[i]]=list;
+
+}
+
+const all=JSON.parse(localStorage.getItem(«svinVotes»)||»{}»);
+
+if(all[voter]){alert(«Этот участник уже проголосовал на этом устройстве.»);return;}
+
+all[voter]=votes;
+
+localStorage.setItem(«svinVotes»,JSON.stringify(all));
+
+document.getElementById(«status»).textContent=«Голосование сохранено! Спасибо! 🏆»;
+
+}
+
+</script>
+
+</body>
+
+</html>
